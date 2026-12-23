@@ -44,6 +44,12 @@ archive doc/
                     Sumber ringkasan referensi
 ```
 
+
+## Hukum
+Setiap aset yang disalin tunduk pada [Pedoman Konten Penggemar](https://en.tankiwiki.com/Creating_Fan_Content_Guide) Tanki Online dan hanya boleh digunakan untuk menghasilkan konten penggemar seperti karya seni penggemar.
+
+> Penggunaan model, peta, atau aset dalam game lainnya di luar lingkup permainan Tanki Online atau karya seni penggemar tidak diperbolehkan.
+
 ## Sumber
 
 Informasi dan data permainan dirangkum dari [Tanki Online Wiki](https://en.tankiwiki.com/). Tautan ke artikel sumber tersedia di halaman referensi dan dialog detail. Data dapat berubah mengikuti pembaruan permainan; periksa sumber untuk informasi terbaru.
