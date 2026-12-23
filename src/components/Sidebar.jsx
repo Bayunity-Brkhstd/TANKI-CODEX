@@ -68,6 +68,15 @@ export default function Sidebar({ active, onNavigate, savedCount, compareCount }
 
         <div className="sidebar-label sidebar-label-tools">ALAT BANTU</div>
         <nav className="side-nav side-nav-tools" aria-label="Alat bantu">
+          <button
+            type="button"
+            className={`nav-item ${active === "simulator" ? "is-active" : ""}`}
+            aria-current={active === "simulator" ? "page" : undefined}
+            onClick={() => onNavigate("simulator")}
+          >
+            <Icon name="crosshair" size={19} /><span>Simulasi 6v6</span>
+            <span className="nav-count nav-count-hot">BARU</span>
+          </button>
           <button type="button" className={`nav-item ${active === "guide" ? "is-active" : ""}`} onClick={() => onNavigate("guide")}>
             <Icon name="book" size={19} /><span>Panduan</span>
           </button>

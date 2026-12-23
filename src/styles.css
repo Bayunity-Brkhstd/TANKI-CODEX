@@ -822,3 +822,1002 @@ tbody tr:hover { background: rgba(167,243,106,0.035); }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================
+   SIMULASI 6 VS 6 (BATTLE SIMULATOR)
+   ========================================= */
+.nav-count-hot {
+  color: #0f170c;
+  background: var(--lime);
+  font-weight: 800;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+}
+
+.sim-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.sim-controls-panel {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, rgba(23, 33, 39, 0.92), rgba(17, 25, 30, 0.96));
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sim-controls-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 1rem;
+  align-items: end;
+}
+
+.sim-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.sim-field > span {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.sim-field select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-bright);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.sim-field select:disabled {
+  opacity: 0.5;
+}
+
+.sim-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--lime);
+  cursor: pointer;
+}
+
+.sim-supply-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-bright);
+  background: var(--panel);
+  color: var(--muted);
+  font-weight: 600;
+  transition: all 0.2s var(--ease);
+}
+
+.sim-supply-toggle.is-on {
+  border-color: rgba(167, 243, 106, 0.65);
+  background: rgba(167, 243, 106, 0.14);
+  color: var(--lime);
+}
+
+.sim-map-brief {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(135, 165, 165, 0.18);
+  background: rgba(11, 16, 20, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sim-map-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.sim-map-tags strong {
+  color: var(--text);
+}
+
+.sim-map-brief p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.sim-range-mults {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sim-range-mults span {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  background: var(--panel-raised);
+  color: var(--muted);
+}
+
+.sim-range-mults span.is-good {
+  border-color: rgba(167, 243, 106, 0.45);
+  color: var(--lime);
+}
+
+.sim-range-mults span.is-bad {
+  border-color: rgba(255, 130, 145, 0.45);
+  color: var(--rose);
+}
+
+.sim-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.sim-preset-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-right: 0.25rem;
+}
+
+.sim-preset-btn {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-bright);
+  background: var(--panel-raised);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.sim-preset-btn:hover {
+  border-color: var(--lime);
+  background: rgba(167, 243, 106, 0.12);
+}
+
+.sim-preset-btn.is-danger {
+  margin-left: auto;
+  border-color: rgba(255, 130, 145, 0.4);
+  color: var(--rose);
+}
+
+.sim-preset-btn.is-danger:hover {
+  border-color: var(--rose);
+  background: rgba(255, 130, 145, 0.12);
+}
+
+/* Step 1 Gate Banner */
+.sim-gate-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(240, 196, 109, 0.45);
+  background: rgba(240, 196, 109, 0.08);
+}
+
+.sim-gate-banner.is-unlocked {
+  border-color: rgba(167, 243, 106, 0.5);
+  background: rgba(167, 243, 106, 0.08);
+}
+
+.sim-gate-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.sim-gate-dot {
+  width: 11px;
+  height: 11px;
+  margin-top: 0.35rem;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+}
+
+.sim-gate-banner.is-unlocked .sim-gate-dot {
+  background: var(--lime);
+  box-shadow: 0 0 12px var(--lime);
+}
+
+.sim-gate-left strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+.sim-gate-left p {
+  margin: 0.15rem 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.sim-gate-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 130px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.sim-progress-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.sim-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), var(--lime));
+  transition: width 0.25s var(--ease);
+}
+
+/* Threat analysis strip */
+.sim-threat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sim-threat-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--subtle);
+}
+
+.sim-chip {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.sim-chip.is-status {
+  border-color: rgba(173, 151, 255, 0.5);
+  background: rgba(173, 151, 255, 0.12);
+  color: var(--violet);
+}
+
+/* Results & Damage Potential Panel */
+.sim-results-panel {
+  padding: 1.35rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(167, 243, 106, 0.35);
+  background: linear-gradient(180deg, rgba(23, 33, 39, 0.96), rgba(14, 21, 25, 0.98));
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.sim-results-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sim-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--lime);
+}
+
+.sim-results-head h2 {
+  margin: 0.15rem 0 0;
+  font-family: var(--heading);
+  font-size: 1.85rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.sim-win-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(167, 243, 106, 0.4);
+  background: rgba(167, 243, 106, 0.1);
+}
+
+.sim-win-pill strong {
+  font-family: var(--heading);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--lime);
+}
+
+.sim-win-pill span {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.sim-dominance-bar {
+  display: flex;
+  height: 30px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.sim-dom-ally {
+  display: flex;
+  align-items: center;
+  padding: 0 0.85rem;
+  background: linear-gradient(90deg, rgba(126, 197, 77, 0.85), rgba(167, 243, 106, 0.9));
+  color: #0e160a;
+  transition: width 0.3s var(--ease);
+  white-space: nowrap;
+}
+
+.sim-dom-enemy {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 0.85rem;
+  background: linear-gradient(90deg, rgba(255, 130, 145, 0.78), rgba(220, 74, 96, 0.9));
+  color: #1f080c;
+  transition: width 0.3s var(--ease);
+  white-space: nowrap;
+}
+
+.sim-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.sim-kpi-card {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: rgba(11, 16, 20, 0.65);
+}
+
+.sim-kpi-card small {
+  display: block;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--subtle);
+}
+
+.sim-kpi-compare {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0.25rem;
+  font-family: var(--heading);
+  font-size: 1.45rem;
+}
+
+.sim-kpi-compare span {
+  font-family: var(--body);
+  font-size: 0.78rem;
+  color: var(--subtle);
+}
+
+.sim-kpi-compare strong.is-ally { color: var(--lime); }
+.sim-kpi-compare strong.is-enemy { color: var(--rose); }
+
+.sim-kpi-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* 6x6 Matrix */
+.sim-matrix-wrap {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sim-matrix-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.sim-matrix-head small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.sim-matrix-scroll {
+  overflow-x: auto;
+}
+
+.sim-matrix-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 5px;
+  min-width: 560px;
+}
+
+.sim-matrix-table th {
+  font-size: 0.76rem;
+  color: var(--muted);
+  text-align: center;
+  font-weight: 600;
+  padding: 0.25rem 0.35rem;
+}
+
+.sim-matrix-table th small {
+  display: block;
+  font-weight: 400;
+  color: var(--subtle);
+}
+
+.sim-th-badge {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.72rem;
+}
+
+.sim-th-badge.is-ally {
+  background: rgba(167, 243, 106, 0.16);
+  color: var(--lime);
+}
+
+.sim-th-badge.is-enemy {
+  background: rgba(255, 130, 145, 0.16);
+  color: var(--rose);
+}
+
+.sim-matrix-cell {
+  width: 100%;
+  padding: 0.42rem 0.35rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  transition: transform 0.12s, border-color 0.15s;
+}
+
+.sim-matrix-cell:hover {
+  transform: translateY(-1px);
+  border-color: var(--text);
+}
+
+.sim-matrix-cell.is-selected {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 2px rgba(167, 243, 106, 0.35);
+}
+
+.sim-matrix-cell strong {
+  font-size: 0.86rem;
+}
+
+.sim-matrix-cell small {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.sim-matrix-cell.is-strong {
+  background: rgba(167, 243, 106, 0.16);
+  border-color: rgba(167, 243, 106, 0.35);
+}
+
+.sim-matrix-cell.is-mid {
+  background: rgba(240, 196, 109, 0.12);
+  border-color: rgba(240, 196, 109, 0.32);
+}
+
+.sim-matrix-cell.is-blocked {
+  background: rgba(173, 151, 255, 0.1);
+  border-color: rgba(173, 151, 255, 0.32);
+}
+
+.sim-matrix-cell.is-weak {
+  background: rgba(255, 130, 145, 0.12);
+  border-color: rgba(255, 130, 145, 0.3);
+}
+
+.sim-matrix-empty {
+  display: block;
+  text-align: center;
+  color: var(--subtle);
+}
+
+.sim-duel-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(167, 243, 106, 0.3);
+  background: rgba(167, 243, 106, 0.06);
+  font-size: 0.88rem;
+}
+
+.sim-duel-detail p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+}
+
+/* Two-column 6v6 Board */
+.sim-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.sim-team-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sim-col-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.sim-col-enemy .sim-col-header {
+  border-left: 4px solid var(--rose);
+}
+
+.sim-col-ally .sim-col-header {
+  border-left: 4px solid var(--lime);
+}
+
+.sim-col-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--subtle);
+}
+
+.sim-col-header h2 {
+  margin: 0.1rem 0 0;
+  font-family: var(--heading);
+  font-size: 1.55rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.sim-col-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.sim-col-total {
+  font-weight: 800;
+  font-size: 0.86rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+}
+
+.sim-col-total.is-enemy {
+  background: rgba(255, 130, 145, 0.14);
+  color: var(--rose);
+}
+
+.sim-col-total.is-ally {
+  background: rgba(167, 243, 106, 0.14);
+  color: var(--lime);
+}
+
+.sim-apply-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--lime);
+  background: var(--lime);
+  color: #10170c;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.sim-apply-all-btn:hover {
+  filter: brightness(1.06);
+}
+
+.sim-lock-overlay {
+  position: sticky;
+  top: 5rem;
+  z-index: 6;
+  margin-bottom: -0.2rem;
+}
+
+.sim-lock-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed rgba(240, 196, 109, 0.55);
+  background: rgba(17, 25, 30, 0.96);
+  color: var(--gold);
+}
+
+.sim-lock-card h3 {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: 1.4rem;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+.sim-lock-card p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.sim-lock-missing {
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(240, 196, 109, 0.14);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.sim-slots-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sim-slot-card {
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sim-slot-card.sim-side-enemy.is-incomplete {
+  border-color: rgba(255, 130, 145, 0.4);
+}
+
+.sim-slot-card.sim-side-enemy.is-complete {
+  border-color: rgba(255, 130, 145, 0.28);
+}
+
+.sim-slot-card.sim-side-ally.is-complete {
+  border-color: rgba(167, 243, 106, 0.32);
+}
+
+.sim-slot-card.is-locked {
+  opacity: 0.55;
+}
+
+.sim-slot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sim-slot-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.sim-slot-badge {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  font-family: var(--heading);
+  font-size: 1rem;
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+
+.sim-side-enemy .sim-slot-badge {
+  background: rgba(255, 130, 145, 0.16);
+  color: var(--rose);
+}
+
+.sim-side-ally .sim-slot-badge {
+  background: rgba(167, 243, 106, 0.16);
+  color: var(--lime);
+}
+
+.sim-slot-title strong {
+  display: block;
+  font-size: 0.96rem;
+}
+
+.sim-slot-title small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.sim-slot-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sim-mini-dps {
+  font-family: var(--heading);
+  font-size: 1.15rem;
+  color: var(--text);
+  background: var(--panel-raised);
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+}
+
+.sim-mini-dps small {
+  font-family: var(--body);
+  font-size: 0.68rem;
+  color: var(--subtle);
+}
+
+.sim-toggle-btn {
+  padding: 0.28rem 0.6rem;
+  border-radius: 7px;
+  border: 1px solid var(--line-bright);
+  background: var(--panel-raised);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.sim-slot-visual {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: rgba(11, 16, 20, 0.55);
+  border: 1px solid rgba(135, 165, 165, 0.14);
+}
+
+.sim-slot-visual img {
+  width: 52px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.sim-slot-quickstats {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.sim-slot-quickstats span {
+  font-size: 0.75rem;
+  padding: 0.16rem 0.45rem;
+  border-radius: 6px;
+  background: var(--panel-raised);
+  color: var(--muted);
+}
+
+.sim-rec-box {
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(167, 243, 106, 0.32);
+  background: rgba(167, 243, 106, 0.07);
+}
+
+.sim-rec-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sim-rec-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--lime);
+}
+
+.sim-rec-apply {
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--lime);
+  background: rgba(167, 243, 106, 0.2);
+  color: var(--lime);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.sim-rec-apply:hover {
+  background: var(--lime);
+  color: #10170c;
+}
+
+.sim-rec-build {
+  margin: 0.25rem 0;
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.sim-rec-reasons {
+  margin: 0.2rem 0 0;
+  padding-left: 1.05rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.sim-slot-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sim-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.sim-mod-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.sim-mod-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.48rem;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--panel-raised);
+  color: var(--muted);
+  font-size: 0.74rem;
+  transition: all 0.15s;
+}
+
+.sim-mod-chip img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.sim-mod-chip:hover {
+  border-color: var(--line-bright);
+  color: var(--text);
+}
+
+.sim-mod-chip.is-active {
+  border-color: var(--lime);
+  background: rgba(167, 243, 106, 0.16);
+  color: var(--lime);
+  font-weight: 700;
+}
+
+@media (max-width: 1120px) {
+  .sim-board {
+    grid-template-columns: 1fr;
+  }
+  .sim-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .sim-controls-grid {
+    grid-template-columns: 1fr;
+  }
+  .sim-field-row,
+  .sim-duel-detail {
+    grid-template-columns: 1fr;
+  }
+  .sim-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .sim-gate-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.sim-mod-chip.is-armadillo {
+  border-color: rgba(240, 196, 109, 0.45);
+  color: var(--gold);
+}
+
+.sim-mod-chip.is-armadillo.is-active {
+  border-color: var(--gold);
+  background: rgba(240, 196, 109, 0.2);
+  color: #ffe39d;
+}
+
+.sim-mod-unique-row {
+  margin-top: 0.35rem;
+  align-items: center;
+}
+
+.sim-mod-sublabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 0.15rem;
+}
+
+.sim-mod-chip.is-spectrum {
+  border-color: rgba(173, 151, 255, 0.42);
+  color: var(--violet);
+}
+
+.sim-mod-chip.is-spectrum.is-active {
+  border-color: var(--violet);
+  background: rgba(173, 151, 255, 0.2);
+  color: #ddd0ff;
+}

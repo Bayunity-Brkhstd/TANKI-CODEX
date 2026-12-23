@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import BattleSimulator from "./components/BattleSimulator.jsx";
 import DetailDialog from "./components/DetailDialog.jsx";
 import ItemCard from "./components/ItemCard.jsx";
 import ReferenceLibrary from "./components/ReferenceLibrary.jsx";
@@ -58,18 +59,21 @@ function SummaryStats({ section }) {
 function PageHero({ section, resultCount }) {
   const content = COPY[section] || COPY.augments;
   const heroImage = DATA.turrets.find((item) => item.name === "Firebird")?.img;
+  const isSim = section === "simulator";
   return (
     <>
       <div className="breadcrumbs">
         <span>ARSIP TANKI ONLINE</span><span className="breadcrumb-divider">/</span>
-        <span>{section === "guide" || section === "saved" || section === "compare" ? "AUGMEN" : content.title.toUpperCase()}</span>
+        <span>{isSim ? "SIMULASI 6 VS 6" : section === "guide" || section === "saved" || section === "compare" ? "AUGMEN" : content.title.toUpperCase()}</span>
       </div>
       <section className="hero-panel">
         <div className="hero-copy">
-          <div className="hero-eyebrow"><span className="hero-pulse" /> PANDUAN PERLENGKAPAN / {new Date().getFullYear()}</div>
-          <h1>{section === "guide" ? "Panduan perolehan" : section === "saved" ? "Daftar tersimpan" : section === "compare" ? "Ruang perbandingan" : content.title}</h1>
+          <div className="hero-eyebrow"><span className="hero-pulse" /> {isSim ? "ARENA TAKTIS / 6 VS 6" : `PANDUAN PERLENGKAPAN / ${new Date().getFullYear()}`}</div>
+          <h1>{isSim ? "Simulasi 6 vs 6" : section === "guide" ? "Panduan perolehan" : section === "saved" ? "Daftar tersimpan" : section === "compare" ? "Ruang perbandingan" : content.title}</h1>
           <p>
-            {section === "guide"
+            {isSim
+              ? "Isi 6 tank musuh terlebih dahulu (Hull, Turret, Augment, Modul, Drone, Granat) beserta peta arena untuk mendapatkan rekomendasi counter otomatis dan potensi kerusakan tim."
+              : section === "guide"
               ? "Pelajari cara memperoleh augmen standar, langka, dan trofi untuk membangun kombinasi tempur yang tepat."
               : section === "saved"
                 ? "Semua augmen pilihanmu, tersimpan rapi di perangkat ini."
@@ -498,7 +502,7 @@ export default function App() {
   }, [notify, setComparedIds]);
 
   const openItem = useCallback((item) => setSelectedItem({ item, section: sectionForCards }), [sectionForCards]);
-  const activeTitle = COPY[activeSection]?.title || (activeSection === "guide" ? "Panduan" : activeSection === "saved" ? "Tersimpan" : "Perbandingan");
+  const activeTitle = COPY[activeSection]?.title || (activeSection === "simulator" ? "Simulasi 6v6" : activeSection === "guide" ? "Panduan" : activeSection === "saved" ? "Tersimpan" : "Perbandingan");
 
   return (
     <div className="app-shell">
@@ -514,15 +518,17 @@ export default function App() {
         </header>
 
         <main id="main-content" className="main-content">
-          <PageHero section={activeSection} resultCount={resultCount} />
+          <PageHero section={activeSection} resultCount={activeSection === "simulator" ? 12 : resultCount} />
 
-          {activeSection !== "guide" && activeSection !== "saved" && activeSection !== "compare" && activeSection !== "references" && (
+          {activeSection !== "simulator" && activeSection !== "guide" && activeSection !== "saved" && activeSection !== "compare" && activeSection !== "references" && (
             <SummaryStats section={activeSection} />
           )}
 
           {activeSection === "drones" && <DroneSimulator step={droneStep} setStep={setDroneStep} />}
 
-          {activeSection === "references" ? (
+          {activeSection === "simulator" ? (
+            <BattleSimulator />
+          ) : activeSection === "references" ? (
             <ReferenceLibrary />
           ) : activeSection === "guide" ? (
             <AugmentGuide />

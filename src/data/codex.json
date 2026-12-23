@@ -7326,6 +7326,13 @@
         "icon": "https://en.tankiwiki.com/images/en/thumb/d/d2/Mine_mod.png/37px-Mine_mod.png",
         "rank": "Sergeant-Major",
         "price": "5 000 Crystals"
+      },
+      {
+        "name": "Armadillo",
+        "target": "Critical Damage",
+        "icon": "https://en.tankiwiki.com/images/en/thumb/6/6e/Icon_critical_damage.png/30px-Icon_critical_damage.png",
+        "rank": "Commander",
+        "price": "275 000 Crystals"
       }
     ],
     "unique": [
@@ -7370,6 +7377,16 @@
         "name": "Bots 4",
         "maxProt": "50%",
         "range": "Legend"
+      }
+    ],
+    "special": [
+      {
+        "name": "Armadillo",
+        "target": "Critical Damage",
+        "maxProt": "50%",
+        "rank": "Commander",
+        "price": "275 000 Crystals",
+        "desc": "Mengurangi kerusakan kritis dari semua turret dan ranjau hingga 50%. Hanya memakai 1 slot sehingga dapat digabung dengan 3 modul lain."
       }
     ]
   },
